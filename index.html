@@ -2,7 +2,8 @@
 <html lang="fa">
 <head>
   <meta charset="UTF-8">
-  <title>ولنتاین 💘</title>
+  <title>ولنتاین 💖</title>
+
   <style>
     body {
       margin: 0;
@@ -13,51 +14,47 @@
       align-items: center;
       font-family: Tahoma, sans-serif;
       direction: rtl;
+      overflow: hidden;
     }
 
     .box {
       background: white;
-      padding: 30px 40px;
+      padding: 30px;
       border-radius: 20px;
       text-align: center;
+      width: 320px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      max-width: 350px;
+      z-index: 10;
     }
 
     h1 {
       color: #e91e63;
-      margin-bottom: 25px;
-    }
-
-    .buttons {
-      position: relative;
-      height: 80px;
+      margin-bottom: 20px;
     }
 
     button {
-      padding: 10px 25px;
+      padding: 10px 22px;
       border: none;
       border-radius: 25px;
       font-size: 16px;
       cursor: pointer;
-      transition: 0.3s;
+      margin: 5px;
     }
 
     #yes {
       background: #e91e63;
       color: white;
-      margin-left: 10px;
     }
 
     #no {
       background: #ccc;
-      position: absolute;
+      position: relative;
     }
 
     #message {
-      margin-top: 20px;
-      color: #555;
+      margin-top: 15px;
       min-height: 24px;
+      color: #555;
     }
 
     img {
@@ -65,14 +62,37 @@
       border-radius: 15px;
       margin-top: 15px;
     }
+
+    /* 💖 HEARTS (BIGGER) */
+    .heart {
+      position: fixed;
+      top: -40px;
+      cursor: pointer;
+      animation: fall linear forwards;
+      z-index: 5;
+      user-select: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .heart.pop {
+      transform: scale(2);
+      opacity: 0;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
   </style>
 </head>
+
 <body>
 
   <div class="box">
-    <h1 id="title">میشه ولنتاین من باشی؟ 💖</h1>
+    <h1>میشه ولنتاین من باشی؟ 💖</h1>
 
-    <div class="buttons">
+    <div>
       <button id="yes">آره 😍</button>
       <button id="no">نه 🙄</button>
     </div>
@@ -82,25 +102,26 @@
   </div>
 
 <script>
-  const noBtn = document.getElementById("no");
-  const msg = document.getElementById("message");
-  const imgBox = document.getElementById("image");
+  // ---------- NO BUTTON ----------
+  var noBtn = document.getElementById("no");
+  var yesBtn = document.getElementById("yes");
+  var msg = document.getElementById("message");
+  var imgBox = document.getElementById("image");
 
-  let count = 0;
-
-  const texts = [
+  var count = 0;
+  var texts = [
     "مطمئنی؟ 😐",
     "تروخدا یه فرصت بده بهم 🥺",
-    "مطمئن باش پشیمون نمیشی 😌",
+    "مطمئن باش پشیمون نمیشی 😌"
   ];
 
-  noBtn.addEventListener("click", () => {
+  noBtn.onclick = function () {
     count++;
 
-    // جابه‌جایی دکمه
-    const x = Math.random() * 200 - 100;
-    const y = Math.random() * 40 - 20;
-    noBtn.style.transform = translate(${x}px, ${y}px);
+    var x = Math.floor(Math.random() * 160) - 80;
+    var y = Math.floor(Math.random() * 40) - 20;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
 
     if (count <= 3) {
       msg.innerText = texts[count - 1];
@@ -108,29 +129,50 @@
 
     if (count === 4) {
       msg.innerText = "اذیت نکن دخترخانوم 😾";
-      imgBox.innerHTML = 
-        <img src="cat.jpg" alt="گربه">
-      ;
+      imgBox.innerHTML = '<img src="cat.jpg">';
       noBtn.style.display = "none";
     }
-  });
+  };
 
-  document.getElementById("yes").addEventListener("click", () => {
-    document.body.innerHTML = 
-      <div style="
-        height:100vh;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        background:#ff9a9e;
-        color:white;
-        font-size:30px;
-        font-family:Tahoma;
-      ">
-        😍💖 قول میدم بهترین ولنتاین زندگیت باشه 💖😍
-      </div>
-    ;
-  });
+  // ---------- YES BUTTON ----------
+  yesBtn.onclick = function () {
+    document.body.innerHTML =
+      '<div style="height:100vh;display:flex;align-items:center;justify-content:center;background:#ff9a9e;color:white;font-size:26px;font-family:Tahoma;text-align:center;">😄💖 ایولللل<br>قول میدم بهترین پارتنر باشم واستتتت<br>خیلی دوست دارممممم 💖😄</div>';
+  };
+
+  // ---------- HEARTS WITH SOUND ----------
+  var hearts = ["❤️","💖","💘","💗","💕"];
+
+  var popSound = new Audio(
+    "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA="
+  );
+
+  function createHeart() {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 22 + 34) + "px"; // 👈 بزرگ‌تر
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+
+    heart.onclick = function () {
+      popSound.currentTime = 0;
+      popSound.play();
+      heart.classList.add("pop");
+      setTimeout(function () {
+        heart.remove();
+      }, 200);
+    };
+
+    document.body.appendChild(heart);
+
+    setTimeout(function () {
+      if (heart.parentNode) heart.remove();
+    }, 6500);
+  }
+
+  setInterval(createHeart, 350);
 </script>
 
 </body>
